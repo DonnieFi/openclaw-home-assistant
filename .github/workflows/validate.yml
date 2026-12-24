@@ -1,0 +1,21 @@
+name: Validate plugin
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  module-and-package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        openclaw: ["2026.10.3", "2026.10.10", "2026.12.6-beta.1", "2026.12.7"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y ffmpeg
+      - run: npm install --no-save --package-lock=false --ignore-scripts openclaw@${{ matrix.openclaw }}
+      - run: node scripts/validate-package.mjs
+      - run: npm test
+      - run: npm pack --ignore-scripts

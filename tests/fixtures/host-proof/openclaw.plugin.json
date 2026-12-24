@@ -1,0 +1,18 @@
+{
+  "id": "voice-proof",
+  "name": "Isolated voice framework proof",
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "realtimeTranscriptionProviders": ["fixture-stream"],
+    "tools": [
+      "voice_proof",
+      "voice_forbidden"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@donniefi/openclaw-home-assistant",
+  "version": "0.0.7",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:native-pair": "node tests/isolated-gateway-proof.mjs",
+    "check": "node scripts/validate-package.mjs"
+  },
+  "description": "OpenClaw Home Assistant plugin: agent-neutral, streaming-first speech and conversation backend",
+  "openclaw": {
+    "extensions": [
+      "./src/plugin.mjs"
+    ]
+  },
+  "peerDependencies": {
+    "openclaw": "2026.10.3 || 2026.10.10 || 2026.12.6-beta.1 || 2026.12.7"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "files": [
+    "src/",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/",
+    "planning/",
+    "implementation/STATUS.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DonnieFi/openclaw-home-assistant.git"
+  },
+  "homepage": "https://github.com/DonnieFi/openclaw-home-assistant#readme",
+  "bugs": {
+    "url": "https://github.com/DonnieFi/openclaw-home-assistant/issues"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "id": "openclaw-home-assistant",
+  "name": "OpenClaw Home Assistant",
+  "description": "Home Assistant STT, agent conversation and streaming-first TTS through OpenClaw",
+  "version": "0.0.7",
+  "contracts": {
+    "tools": [
+      "home_assistant",
+      "voice_conversation"
+    ]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "persistentSession": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "conversation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "thinking": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "fast": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "inherit",
+                  "auto",
+                  "ultrafast"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "stt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 32
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 32
+            }
+          },
+          "defaultLanguage": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 32
+          },
+          "batch": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "provider": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            }
+          }
+        }
+      },
+      "tts": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "voice": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 32
+            }
+          },
+          "defaultLanguage": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 32
+          }
+        }
+      },
+      "languages": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        }
+      },
+      "defaultLanguage": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 32
+      },
+      "runPolicy": {
+        "description": "UPSTREAM-DRAFT dispatch seam, not a complete household privacy boundary. Requires exactly OpenClaw 2026.12.6-beta.1 or 2026.12.7 and bridge-owned per_conversation sessions.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "toolsAllow",
+          "skillFilter",
+          "bootstrapContextMode"
+        ],
+        "properties": {
+          "toolsAllow": {
+            "type": "array",
+            "maxItems": 128,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,127}$",
+              "not": {
+                "enum": [
+                  "bash",
+                  "cron",
+                  "tool_call",
+                  "canvas",
+                  "update_plan"
+                ]
+              }
+            }
+          },
+          "skillFilter": {
+            "type": "array",
+            "maxItems": 128,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+            }
+          },
+          "bootstrapContextMode": {
+            "type": "string",
+            "enum": [
+              "lightweight"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "agentId"
+    ]
+  },
+  "uiHints": {
+    "agentId": {
+      "label": "Home Assistant agent",
+      "help": "Required: an existing agent ID. Never defaults silently to another agent."
+    },
+    "persistentSession": {
+      "label": "Persistent session",
+      "help": "Optional existing same-agent session key. Omit to create and durably bind one on first persistent use."
+    },
+    "conversation.model": {
+      "label": "Conversation model",
+      "help": "Native OpenClaw model reference or inherit."
+    },
+    "conversation.thinking": {
+      "label": "Thinking level",
+      "help": "Native OpenClaw thinking level or inherit."
+    },
+    "conversation.fast": {
+      "label": "Fast mode",
+      "help": "Native preference: true, false, auto, ultrafast or inherit."
+    },
+    "stt": {
+      "label": "Speech recognition",
+      "help": "Inherit the OC audio pipeline or select a native provider/model. No credentials here."
+    },
+    "tts": {
+      "label": "Speech synthesis",
+      "help": "Inherit native OC speech settings or select provider/model/voice. No credentials here."
+    },
+    "stt.batch": {
+      "label": "Batch fallback",
+      "help": "Optional native provider/model used when streaming is unsupported; empty object inherits the native audio pipeline. Never put credentials here."
+    },
+    "stt.languages": {
+      "label": "Supported STT languages",
+      "help": "Optional verified language list for this stage; otherwise inherits profile languages. This declaration is not provider discovery."
+    },
+    "tts.languages": {
+      "label": "Supported TTS languages",
+      "help": "Optional verified language list for this stage; otherwise inherits profile languages. This declaration is not provider discovery."
+    },
+    "runPolicy": {
+      "label": "Run policy (upstream draft)",
+      "help": "Optional server-owned exact tool/skill lists (empty = none) and lightweight bootstrap only. Requires OpenClaw 2026.12.6-beta.1 or 2026.12.7 and per_conversation; persistent targets are refused. Hooks, standing intents, private native resume and live caller/Family Pack enforcement still need separate proof. Omit to preserve existing behavior."
+    }
+  }
+}

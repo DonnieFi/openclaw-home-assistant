@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+.cache/
+*.log
+.env
+.env.*
+
+# Local builds and pairing material
+*.tgz
+*.pem
+*.key
+.openclaw/
